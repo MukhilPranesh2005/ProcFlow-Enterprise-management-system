@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Requester Login</title></head>
+<body>
+<h2>Requester Sign‑In</h2>
+<form th:action="@{/login/requester/process}" method="post">
+    <label>Email: <input type="text" name="email"/></label><br/>
+    <label>Password: <input type="password" name="password"/></label><br/>
+    <button type="submit">Login</button>
+</form>
+</body>
+</html>

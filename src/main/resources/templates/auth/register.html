@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e3c33">
+  <title>Create account | Procflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <aside class="auth-aside">
+      <a class="auth-brand" th:href="@{/}" aria-label="Procflow home">
+        <span class="auth-brand-mark" aria-hidden="true">P</span>
+        <span>
+          <strong>Procflow</strong>
+          <small>Manage everywhere</small>
+        </span>
+      </a>
+
+      <div class="auth-aside-copy">
+        <span class="auth-eyebrow">YOUR WORKSPACE STARTS HERE</span>
+        <h1>Procurement that<br><span>moves with you.</span></h1>
+        <p>Create your account to coordinate requests, approvals and fulfillment from a single place.</p>
+        <div class="auth-feature-list">
+          <div><span class="auth-feature-check" aria-hidden="true">✓</span> A shared view for every team</div>
+          <div><span class="auth-feature-check" aria-hidden="true">✓</span> Clear approval ownership</div>
+          <div><span class="auth-feature-check" aria-hidden="true">✓</span> Supplier and order visibility</div>
+        </div>
+      </div>
+
+      <div class="auth-aside-footer">
+        <span class="auth-orbit auth-orbit-one"></span>
+        <span class="auth-orbit auth-orbit-two"></span>
+        <p>Start with a better way to manage everywhere.</p>
+      </div>
+    </aside>
+
+    <section class="auth-main" aria-labelledby="register-heading">
+      <div class="auth-card auth-card-register">
+        <div class="auth-mobile-brand">
+          <span class="auth-brand-mark" aria-hidden="true">P</span>
+          <span><strong>Procflow</strong><small>Manage everywhere</small></span>
+        </div>
+
+        <div class="auth-heading">
+          <span class="auth-kicker">GET STARTED</span>
+          <h2 id="register-heading">Create your account</h2>
+          <p>Set up your Procflow workspace access.</p>
+        </div>
+
+        <form id="registration-form" class="auth-form" method="post" th:action="@{/register}" th:object="${registrationForm}">
+          <div class="auth-field">
+            <label for="register-email">Email ID</label>
+            <input id="register-email" th:field="*{email}" type="email" autocomplete="email"
+                   placeholder="you@company.com" maxlength="254" required>
+            <small class="auth-field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+          </div>
+
+          <div class="auth-field">
+            <label for="register-username">Username</label>
+            <input id="register-username" th:field="*{username}" type="text" autocomplete="username"
+                   placeholder="Choose a username" minlength="3" maxlength="30"
+                   pattern="[A-Za-z0-9._-]+" title="Use letters, numbers, dots, underscores or hyphens." required>
+            <small class="auth-field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></small>
+          </div>
+
+          <div class="auth-field">
+            <label for="register-password">Password</label>
+            <div class="auth-password-wrap">
+              <input id="register-password" th:field="*{password}" type="password" autocomplete="new-password"
+                     placeholder="At least 12 characters" minlength="12" maxlength="72" required>
+              <button class="password-toggle" type="button" data-password-toggle="#register-password"
+                      aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <small class="auth-hint">Use at least 12 characters.</small>
+            <small class="auth-field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+          </div>
+
+          <div class="auth-field">
+            <label for="confirm-password">Confirm Password</label>
+            <div class="auth-password-wrap">
+              <input id="confirm-password" th:field="*{confirmPassword}" type="password" autocomplete="new-password"
+                     placeholder="Enter your password again" required>
+              <button class="password-toggle" type="button" data-password-toggle="#confirm-password"
+                      aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <small class="auth-field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></small>
+          </div>
+
+          <button class="auth-submit" type="submit">
+            Create Account
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+        <p class="auth-security-note"><span aria-hidden="true">▣</span> Your password is stored securely</p>
+      </div>
+      <footer class="auth-footer">© <span th:text="${#dates.year(#dates.createNow())}">2026</span> Procflow</footer>
+    </section>
+  </main>
+  <script th:src="@{/js/auth.js}" defer></script>
+</body>
+</html>

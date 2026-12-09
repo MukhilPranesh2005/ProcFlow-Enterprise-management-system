@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procflow — Manage everywhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <h1>Procflow</h1>
+        <p>Manage everywhere</p>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-links">
+      <button class="nav-tab active" data-tab="requisitions">
+        <span>Requisitions &amp; Workflows</span>
+      </button>
+      <button class="nav-tab" data-tab="orders">
+        <span>Purchase Orders &amp; Fulfillment</span>
+      </button>
+      <button class="nav-tab" data-tab="master-data">
+        <span>Master Data &amp; Rules</span>
+      </button>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="nav-actions">
+      <span class="badge-live">
+        <span class="pulse-dot"></span>
+        API Online
+      </span>
+      <button id="logout-button" class="btn btn-logout" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <!-- Executive Metrics Grid -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon icon-spend">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <div class="metric-data">
+          <h4>Total Committed Spend</h4>
+          <div class="value" id="metric-total-spend">₹0</div>
+          <div class="subtext">Active &amp; Delivered Orders</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon icon-active">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+        <div class="metric-data">
+          <h4>Active Purchase Orders</h4>
+          <div class="value" id="metric-active-orders">0</div>
+          <div class="subtext">Issued, Confirmed, Partial</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon icon-delivered">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div class="metric-data">
+          <h4>Delivered &amp; Closed</h4>
+          <div class="value" id="metric-delivered-orders">0</div>
+          <div class="subtext">Fulfillment Rate: <strong id="metric-avg-fulfillment" style="color:var(--success)">0%</strong></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon icon-overdue">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <div class="metric-data">
+          <h4>Overdue Delivery Alerts</h4>
+          <div class="value" id="metric-overdue-orders" style="color:var(--warning)">0</div>
+          <div class="subtext">Exceeded Expected Date</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- TAB 1: REQUISITIONS & WORKFLOWS -->
+    <!-- ============================================== -->
+    <div id="requisitions" class="tab-content active">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <h3>Purchase Requisitions &amp; Multi-Tier Approvals</h3>
+            <p>Module 2: Automated routing engine, spend thresholds, and compliance exception reviews</p>
+          </div>
+          <div class="panel-tools">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="req-search-input" placeholder="Search PR number, title..." oninput="filterRequisitionsList()">
+            </div>
+            <select class="filter-select" id="req-status-filter" onchange="fetchRequisitions(this.value)">
+              <option value="">All Statuses</option>
+              <option value="DRAFT">DRAFT</option>
+              <option value="PENDING_APPROVAL">PENDING APPROVAL</option>
+              <option value="APPROVED">APPROVED</option>
+              <option value="REJECTED">REJECTED</option>
+              <option value="REVISION_REQUIRED">REVISION REQUIRED</option>
+              <option value="FLAGGED_FOR_COMPLIANCE">FLAGGED FOR COMPLIANCE</option>
+              <option value="PO_GENERATED">PO GENERATED</option>
+            </select>
+            <button class="btn btn-primary" onclick="openCreateRequisitionModal()">
+              <span>+ New Requisition</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>PR Number &amp; Title</th>
+                <th>Department</th>
+                <th>Vendor / Category</th>
+                <th>Total Spend</th>
+                <th>Status</th>
+                <th>Requester</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="requisitions-table-body">
+              <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading purchase requisitions...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TAB 2: PURCHASE ORDERS & FULFILLMENT -->
+    <!-- ============================================== -->
+    <div id="orders" class="tab-content">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <h3>Purchase Orders &amp; Fulfillment Tracking</h3>
+            <p>Module 3: Order dispatch, Goods Receipt Notes (GRN), and delivery progress</p>
+          </div>
+          <div class="panel-tools">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="po-search-input" placeholder="Search PO number, supplier..." oninput="filterOrdersList()">
+            </div>
+            <select class="filter-select" id="po-status-filter" onchange="fetchPurchaseOrders(this.value)">
+              <option value="">All Statuses</option>
+              <option value="DRAFT">DRAFT</option>
+              <option value="ISSUED">ISSUED</option>
+              <option value="CONFIRMED">CONFIRMED</option>
+              <option value="PARTIALLY_DELIVERED">PARTIALLY DELIVERED</option>
+              <option value="DELIVERED">DELIVERED</option>
+              <option value="CLOSED">CLOSED</option>
+              <option value="CANCELLED">CANCELLED</option>
+            </select>
+            <button class="btn btn-primary" onclick="openGeneratePoModal()">
+              <span>+ Generate PO from Approved PR</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>PO Number &amp; Title</th>
+                <th>Supplier</th>
+                <th>Department</th>
+                <th>Total Value (with GST)</th>
+                <th>Status</th>
+                <th>Fulfillment Progress</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading purchase orders...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TAB 3: MASTER DATA & APPROVAL MATRICES -->
+    <!-- ============================================== -->
+    <div id="master-data" class="tab-content">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <h3>Registered Suppliers Master</h3>
+            <p>Module 1: Onboarding, verification, and risk profiling</p>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Legal Company Name</th>
+                <th>Tax / GST ID</th>
+                <th>Status</th>
+                <th>Risk Tier</th>
+                <th>Contact Email</th>
+              </tr>
+            </thead>
+            <tbody id="suppliers-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <h3>Tiered Approval Hierarchy Rules</h3>
+            <p>Dynamic spend thresholds routing requisitions sequentially</p>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Approver Role</th>
+                <th>Approver Email</th>
+                <th>Department Scope</th>
+                <th>Authorized Amount Range</th>
+              </tr>
+            </thead>
+            <tbody id="approval-rules-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <section class="help-assistant" aria-label="Procurement help assistant">
+    <div id="help-assistant-panel" class="help-assistant__panel" role="region" aria-label="Procurement FAQ" hidden>
+      <div class="help-assistant__header">
+        <div>
+          <h2>Procurement help</h2>
+          <p>FAQ guide · not connected to live support</p>
+        </div>
+        <button id="help-assistant-close" class="help-assistant__close" type="button" aria-label="Close help assistant">×</button>
+      </div>
+      <div id="help-assistant-messages" class="help-assistant__messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <div class="help-assistant__message help-assistant__message--bot">
+          I can explain Procflow’s requisition, approval, and purchase-order workflows. I can’t view your records, take actions, or connect you to a support agent.
+        </div>
+      </div>
+      <div class="help-assistant__suggestions" aria-label="Suggested questions">
+        <button type="button" data-help-question="How do I submit a requisition?">Submit a requisition</button>
+        <button type="button" data-help-question="How do I check an approval?">Check an approval</button>
+        <button type="button" data-help-question="How do I track a purchase order?">Track a purchase order</button>
+      </div>
+      <form id="help-assistant-form" class="help-assistant__form">
+        <label class="sr-only" for="help-assistant-input">Ask a Procflow question</label>
+        <input id="help-assistant-input" type="text" maxlength="300" placeholder="Ask a process question..." autocomplete="off" required>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <button id="help-assistant-toggle" class="help-assistant__toggle" type="button" aria-expanded="false" aria-controls="help-assistant-panel">
+      <span aria-hidden="true">?</span> Help
+    </button>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- MODALS -->
+  <!-- ============================================== -->
+
+  <!-- Modal 1: Workflow Progress & Stepper -->
+  <div id="workflow-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="wf-pr-number">PR-XXXX</h3>
+          <p id="wf-title" style="font-size: 0.8rem; color: var(--text-muted);"></p>
+        </div>
+        <button class="modal-close" data-close-modal>
+          <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.25rem;">
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase;">Requisition Amount</div>
+            <strong id="wf-amount" style="font-size:1.4rem; color:#fff;">₹0</strong>
+          </div>
+          <div>
+            <span id="wf-status-badge" class="status-chip">STATUS</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem;">
+            <span>Approval Chain Progress</span>
+            <span id="wf-progress-text">0% Complete</span>
+          </div>
+          <div class="progress-bar-container">
+            <div id="wf-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+          <div id="wf-message" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; font-style: italic;"></div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem;">Sequential Approval Steps</h4>
+        <div id="wf-stepper-steps" class="stepper-timeline"></div>
+
+        <!-- Approver Action Box (shown when active step is pending) -->
+        <div id="wf-action-card" style="display: none; background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: var(--radius-md); padding: 1.25rem; margin-top: 1.5rem;">
+          <h4 style="font-size: 0.95rem; font-weight: 700; color: #c7d2fe; margin-bottom: 0.35rem;">Take Approver Action</h4>
+          <p id="wf-action-approver-hint" style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.85rem;"></p>
+          <div class="form-group">
+            <label>Approver Email Verification</label>
+            <input type="email" id="wf-action-approver-email" class="form-control" placeholder="Enter authorized approver email">
+          </div>
+          <div class="form-group">
+            <label>Decision Comments</label>
+            <textarea id="wf-action-comments" class="form-control" rows="2" placeholder="Approval or rejection notes..."></textarea>
+          </div>
+          <div style="display: flex; gap: 0.6rem; justify-content: flex-end;">
+            <button class="btn btn-danger btn-sm" onclick="executeApprovalAction('REJECT')">Reject PR</button>
+            <button class="btn btn-warning btn-sm" onclick="executeApprovalAction('REQUEST_REVISION')">Request Revision</button>
+            <button class="btn btn-success btn-sm" onclick="executeApprovalAction('APPROVE')">✓ Approve Step</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Fulfillment Summary -->
+  <div id="fulfillment-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="fs-po-number">PO-XXXX</h3>
+          <p id="fs-title" style="font-size: 0.8rem; color: var(--text-muted);"></p>
+        </div>
+        <button class="modal-close" data-close-modal>
+          <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.25rem;">
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-dim); text-transform:uppercase;">Designated Vendor</div>
+            <strong id="fs-supplier" style="font-size:1.05rem; color:#fff;">Vendor Name</strong>
+          </div>
+          <div>
+            <span id="fs-status-badge" class="status-chip">STATUS</span>
+          </div>
+        </div>
+
+        <div id="fs-overdue-alert" style="display: none; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: var(--radius-md); padding: 0.85rem 1rem; margin-bottom: 1.25rem; color: #fde68a;">
+          <strong>⚠ DELIVERY OVERDUE:</strong> This order has exceeded its expected delivery deadline by <strong id="fs-overdue-days">0</strong> day(s). Expedited follow-up recommended.
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem;">
+            <span>Overall Order Fulfillment</span>
+            <span id="fs-progress-text">0% Fulfilled</span>
+          </div>
+          <div class="progress-bar-container">
+            <div id="fs-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+          <div id="fs-message" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;"></div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;">Line Items Fulfillment</h4>
+        <div class="table-responsive" style="margin-bottom: 1.5rem;">
+          <table class="data-table" style="font-size: 0.8rem;">
+            <thead>
+              <tr>
+                <th>Item Description</th>
+                <th>Ordered</th>
+                <th>Received</th>
+                <th>Remaining</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="fs-items-tbody"></tbody>
+          </table>
+        </div>
+
+        <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;">Goods Receipt Notes (GRN) History</h4>
+        <div id="fs-grn-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Record Goods Receipt (GRN) -->
+  <div id="grn-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Record Goods Receipt Note (GRN)</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">PO: <span id="grn-po-number"></span> | Supplier: <span id="grn-supplier"></span></p>
+        </div>
+        <button class="modal-close" data-close-modal>
+          <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Delivery Note Number</label>
+            <input type="text" id="grn-delivery-note" class="form-control" placeholder="e.g., DN-APEX-9012">
+          </div>
+          <div class="form-group">
+            <label>Carrier / Logistics Provider</label>
+            <input type="text" id="grn-carrier" class="form-control" placeholder="e.g., BlueDart, FedEx">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Receiving Dock Supervisor *</label>
+          <input type="text" id="grn-received-by" class="form-control" placeholder="e.g., Ramesh Kumar (Inventory QA)">
+        </div>
+
+        <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin: 1.25rem 0 0.5rem 0;">Received Item Quantities</h4>
+        <div id="grn-items-inputs"></div>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label>Physical Inspection Remarks</label>
+          <textarea id="grn-remarks" class="form-control" rows="2" placeholder="Packaging condition, batch verification remarks..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" onclick="submitGoodsReceipt()">Submit &amp; Update Fulfillment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Generate PO from Approved PR -->
+  <div id="generate-po-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Generate Purchase Order from Approved PR</h3>
+        <button class="modal-close" data-close-modal>
+          <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Select Approved Requisition *</label>
+          <select id="gen-po-req-select" class="form-control"></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expected Delivery Date</label>
+            <input type="date" id="gen-po-delivery-date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Payment Terms</label>
+            <input type="text" id="gen-po-terms" class="form-control" value="Net 30 Days">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery Destination Address</label>
+          <input type="text" id="gen-po-address" class="form-control" value="Enterprise Logistics Dock, Electronic City, Bengaluru">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" onclick="submitGeneratePo()">Generate Purchase Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Create Requisition -->
+  <div id="new-requisition-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create Purchase Requisition</h3>
+        <button class="modal-close" data-close-modal>
+          <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Requisition Title *</label>
+          <input type="text" id="new-req-title" class="form-control" placeholder="e.g., Enterprise Server Peripherals Upgrade">
+        </div>
+        <div class="form-group">
+          <label>Business Justification / Description</label>
+          <textarea id="new-req-desc" class="form-control" rows="2" placeholder="Explain the procurement rationale..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Department *</label>
+            <select id="new-req-department" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="new-req-category" class="form-control"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Designated Vendor</label>
+            <select id="new-req-supplier" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="new-req-priority" class="form-control">
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+              <option value="URGENT">Urgent</option>
+              <option value="LOW">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Requester Name *</label>
+            <input type="text" id="new-req-user" class="form-control" value="Pooja Sharma">
+          </div>
+          <div class="form-group">
+            <label>Requester Email *</label>
+            <input type="email" id="new-req-email" class="form-control" value="pooja.sharma@enterprise.com">
+          </div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin: 1.25rem 0 0.5rem 0;">Line Item Details</h4>
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem;">
+          <div class="form-group">
+            <label>Item Description *</label>
+            <input type="text" id="new-req-item-desc" class="form-control" placeholder="e.g., 27-inch 4K USB-C Developer Monitor">
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Quantity *</label>
+              <input type="number" id="new-req-item-qty" class="form-control" min="1" value="2">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Unit Price (INR) *</label>
+              <input type="number" id="new-req-item-price" class="form-control" min="1" value="25000">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" onclick="submitNewRequisition()">Save Requisition as DRAFT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

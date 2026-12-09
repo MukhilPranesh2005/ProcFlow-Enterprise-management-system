@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Enterprise Procurement – Home</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <h1>Enterprise Procurement System</h1>
+    <p>Select your role to continue:</p>
+    <ul>
+        <li><a th:href="@{/admin/home}">Admin Dashboard</a></li>
+        <li><a th:href="@{/manager/home}">Manager / Approvals</a></li>
+        <li><a th:href="@{/supplier/home}">Supplier Dashboard</a></li>
+        <li><a th:href="@{/requester/home}">Requester Dashboard</a></li>
+        <li><a th:href="@{/login/admin}">Admin Login</a></li>
+        <li><a th:href="@{/login/manager}">Manager Login</a></li>
+        <li><a th:href="@{/login/supplier}">Supplier Login</a></li>
+        <li><a th:href="@{/login/requester}">Requester Login</a></li>
+    </ul>
+</body>
+</html>

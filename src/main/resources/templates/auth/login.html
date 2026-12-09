@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e3c33">
+  <title>Sign in | Procflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <aside class="auth-aside">
+      <a class="auth-brand" th:href="@{/}" aria-label="Procflow home">
+        <span class="auth-brand-mark" aria-hidden="true">P</span>
+        <span>
+          <strong>Procflow</strong>
+          <small>Manage everywhere</small>
+        </span>
+      </a>
+
+      <div class="auth-aside-copy">
+        <span class="auth-eyebrow">PROCUREMENT, IN SYNC</span>
+        <h1>Every purchase.<br><span>One clear flow.</span></h1>
+        <p>Bring requests, approvals, orders and supplier operations together in one workspace.</p>
+        <div class="auth-feature-list">
+          <div><span class="auth-feature-check" aria-hidden="true">✓</span> Keep every requisition moving</div>
+          <div><span class="auth-feature-check" aria-hidden="true">✓</span> Track fulfillment at a glance</div>
+          <div><span class="auth-feature-check" aria-hidden="true">✓</span> Make confident decisions with shared data</div>
+        </div>
+      </div>
+
+      <div class="auth-aside-footer">
+        <span class="auth-orbit auth-orbit-one"></span>
+        <span class="auth-orbit auth-orbit-two"></span>
+        <p>One connected view of your procurement lifecycle.</p>
+      </div>
+    </aside>
+
+    <section class="auth-main" aria-labelledby="login-heading">
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <span class="auth-brand-mark" aria-hidden="true">P</span>
+          <span><strong>Procflow</strong><small>Manage everywhere</small></span>
+        </div>
+
+        <div class="auth-heading">
+          <span class="auth-kicker">WELCOME BACK</span>
+          <h2 id="login-heading">Sign in to Procflow</h2>
+          <p>Use your work email or username to continue.</p>
+        </div>
+
+        <div class="auth-alert auth-alert-error" role="alert" th:if="${param.error}">
+          The email/username or password you entered is incorrect.
+        </div>
+        <div class="auth-alert auth-alert-success" role="status" th:if="${param.registered}">
+          Your account is ready. Sign in to open your workspace.
+        </div>
+        <div class="auth-alert auth-alert-success" role="status" th:if="${param.logout}">
+          You have been signed out.
+        </div>
+
+        <form class="auth-form" method="post" th:action="@{/login}">
+          <div class="auth-field">
+            <label for="identity">Email ID / Username</label>
+            <input id="identity" name="identity" type="text" autocomplete="username"
+                   placeholder="you@company.com or username" required autofocus>
+          </div>
+
+          <div class="auth-field">
+            <div class="auth-label-row">
+              <label for="login-password">Password</label>
+            </div>
+            <div class="auth-password-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password"
+                     placeholder="Enter your password" required>
+              <button class="password-toggle" type="button" data-password-toggle="#login-password"
+                      aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <button class="auth-submit" type="submit">
+            Sign In
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a th:href="@{/register}">Register</a></p>
+        <p class="auth-security-note"><span aria-hidden="true">▣</span> Secure sign-in for your procurement workspace</p>
+      </div>
+      <footer class="auth-footer">© <span th:text="${#dates.year(#dates.createNow())}">2026</span> Procflow</footer>
+    </section>
+  </main>
+  <script th:src="@{/js/auth.js}" defer></script>
+</body>
+</html>

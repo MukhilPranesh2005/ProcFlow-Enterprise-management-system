@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manager Dashboard</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <h1>Welcome, Manager</h1>
+    <ul>
+        <li><a th:href="@{/manager/approvals}">Pending Approvals</a></li>
+        <li><a th:href="@{/manager/reports}">Approval Reports</a></li>
+        <li><a th:href="@{/manager/settings}">Settings</a></li>
+        <li><a th:href="@{/logout}">Logout</a></li>
+    </ul>
+</body>
+</html>

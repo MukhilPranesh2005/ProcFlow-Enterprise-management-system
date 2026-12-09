@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Supplier Dashboard</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <h1>Welcome, Supplier</h1>
+    <ul>
+        <li><a th:href="@{/supplier/profile}">My Profile</a></li>
+        <li><a th:href="@{/supplier/products}">Product Catalog</a></li>
+        <li><a th:href="@{/supplier/performance}">Performance Metrics</a></li>
+        <li><a th:href="@{/logout}">Logout</a></li>
+    </ul>
+</body>
+</html>

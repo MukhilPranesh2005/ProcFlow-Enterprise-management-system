@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Login</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <h2>Admin Sign‑In</h2>
+    <form th:action="@{/login/admin/process}" method="post">
+        <label>Email: <input type="text" name="email"/></label><br/>
+        <label>Password: <input type="password" name="password"/></label><br/>
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>
